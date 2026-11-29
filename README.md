@@ -30,7 +30,14 @@ Run from inside the kit directory:
 node cli/makefun.mjs grade-local --kit . --bot <this repo> --driver process
 ```
 
-v1 (pace target 1 trade / 11 bars): net PnL +$0.75, 132 trades, max
-drawdown 1.0% in the Python simulator; see the grade-local output for the
-verified numbers. The dev gate is net PnL > 0; the race guardrail is
->= 20 trades and <= 25% drawdown on the 4h race window.
+v1 (pace target 1 trade / 11 bars), verified by grade-local on the dev
+window: net PnL **+$0.731**, 132 trades, max drawdown 1.05%, Sharpe
+0.0034, 0 rejected orders, guardrails met, deterministic (the L1 regrade
+reproduced byte for byte). The dev gate is net PnL > 0; the race guardrail
+is >= 20 trades and <= 25% drawdown on the 4h race window.
+A 50%-size quality tier was tried and reverted: it graded −$2.92, the
+extra price impact outweighing the extra gross. Rolling 240-bar windows
+of the dev data give a median of 23 trades per 4h for this config, so the
+race guardrail should be met in most regimes; the pace tier loses roughly
+$1.5 per quiet 4h window, while windows that catch a quality trade make
++$2.6 to +$6.9.
