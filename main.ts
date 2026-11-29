@@ -3,7 +3,7 @@
 // Strategy (two tiers, long only, $1,000 paper start, 1-minute bars):
 //   Quality tier: buy a fresh 15-bar low, but ONLY when the market is moving
 //   (20-bar mean |1-min return| >= 5 bps) and the last 5 bars fell >= 5 bps.
-//   Size 40% of equity, take profit +100 bps, stop -15 bps, max hold 120 bars.
+//   Size 50% of equity, take profit +100 bps, stop -15 bps, max hold 120 bars.
 //   On the 24h dev window this tier alone made +$12.24 on 5 round trips:
 //   volatile-regime dip-buying catches the bounce plus the trend leg.
 //   Pace tier: tiny $100 scalp trades that keep the trade count up for the
@@ -13,7 +13,7 @@
 //   max hold of 8 bars, so it exits inside the short-horizon momentum
 //   burst before 1-minute mean reversion bites.
 //   If a quality signal fires while a pace position is open, top the
-//   position up to 40% of equity and switch it to quality rules, so a
+//   position up to 50% of equity and switch it to quality rules, so a
 //   quality entry is never blocked by a pace trade.
 //
 // Costs are brutal here: a full-size round trip pays ~43 bps (4 bps fee +
@@ -39,7 +39,7 @@ import { createInterface } from 'node:readline';
 const PACE_PER_BARS = 11; // pace target: 1 filled trade per 11 bars
 const PACE_NOTIONAL = 100_000_000n; // $100 in quote units (USDC, 6dp)
 const MIN_NOTIONAL = 100_000_000n; // harness minimum buy, $100
-const QUALITY_FRACTION = 0.4; // quality tier buys 40% of equity
+const QUALITY_FRACTION = 0.5; // quality tier buys 50% of equity
 const QUALITY_TP_BPS = 100;
 const QUALITY_SL_BPS = 15;
 const QUALITY_MAX_HOLD_BARS = 120;
